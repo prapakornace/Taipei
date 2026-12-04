@@ -7,11 +7,12 @@
  *   date  YYYY-MM-DD (auto-selects today when the trip is on)
  *   name  day title
  *   items [time, what, note, payMethod (key of PAY or null), est. cost TWD]
+ *   wd/area/color/blurb  display info (color = MRT-line accent)
  *   alt   true if the day has plan B in itemsB
  */
 const PAY={cash:["เงินสด","p-cash"],ez:["EasyCard","p-ez"],card:["บัตร","p-card"],free:["ฟรี","p-free"],mix:["เงินสด/EZ","p-cash"]};
 const DAYS=[
- {d:"ส. 5",date:"2026-12-05",name:"เมืองเก่าและ Ximending",items:[
+ {d:"ส. 5",date:"2026-12-05",name:"เมืองเก่าและ Ximending",wd:"เสาร์",area:"Old Town",color:"#d7192f",blurb:"เริ่มทริปตั้งแต่เช้ามืด อนุสรณ์เจียงไคเช็ก วัดหลงซาน ตรอกเก่า Bopiliao แล้วปิดวันที่ซีเหมินติง",items:[
   ["05:00","ลงเครื่อง ตรวจคนเข้าเมือง รับกระเป๋า","ซื้อ EasyCard ที่สนามบิน ค่าบัตรประมาณ 100","cash",100],
   ["07:00","Airport MRT → Taipei Main Station","Express จาก A12/A13 ไป A1 ประมาณ 36–39 นาที","ez",160],
   ["08:00","ไปโรงแรม ฝากกระเป๋า","",null,0],
@@ -23,7 +24,7 @@ const DAYS=[
   ["16:30","กลับโรงแรม เช็กอิน พักผ่อน","",null,0],
   ["18:00","หม่าล่าบุฟเฟต์ Tian Wai Tian","ถามร้านว่ารับบัตรเดบิตไหม","cash",800],
   ["20:00","เดินเล่น Ximending กลางคืน","","cash",100]]},
- {d:"อา. 6",date:"2026-12-06",name:"Songshan, Taipei 101, Xinyi",items:[
+ {d:"อา. 6",date:"2026-12-06",name:"Songshan, Taipei 101, Xinyi",wd:"อาทิตย์",area:"Xinyi",color:"#0070bd",blurb:"สวนครีเอทีฟซงซาน ตึก 101 หมู่บ้านทหารเก่า แล้วขึ้นเขาช้างดูเมืองตอนพระอาทิตย์ตก",items:[
   ["07:00","Taipei North Gate","ถ่ายรูป 15–20 นาที แล้วเดินไป MRT Beimen (G13)","free",0],
   ["08:00","Songshan Cultural and Creative Park","G13 → Ximen → BL17 Exit 5","ez",30],
   ["10:00","Taipei 101 และ Chun Shui Tang","MRT ไป R03 Exit 4","mix",250],
@@ -34,7 +35,7 @@ const DAYS=[
   ["16:45","Takemura Izakaya Photo Spot","แนะนำแท็กซี่ ทันแสงเย็น","mix",150],
   ["17:15","เดินเล่นย่าน Xinyi","Taipei 101, Breeze Nanshan, ATT 4 FUN","card",300],
   ["21:00","กดเงินสดที่ 7-Eleven","เตรียมเงินสดสำหรับวันที่ 7–8","cash",0]]},
- {d:"จ. 7",date:"2026-12-07",name:"Keelung และ Jiufen",alt:true,items:[
+ {d:"จ. 7",date:"2026-12-07",name:"Keelung และ Jiufen",wd:"จันทร์",area:"Keelung · Jiufen",color:"#008659",blurb:"ออกนอกเมืองไปทะเลเหนือ เกาะเหอผิง ท่าเรือสีรุ้งเจิ้งปิน แล้วขึ้นเขาไปเมืองโคมแดงจิ่วเฟิ่น",alt:true,items:[
   ["06:45","อาหารเช้า ไป Taipei Main Station","","cash",80],
   ["07:30","รถไฟ TRA ไป Keelung","40–60 นาที แล้วต่อบัส 101","ez",60],
   ["09:00","Heping Island Park","ค่าเข้าประมาณ 80–120","cash",120],
@@ -54,7 +55,7 @@ const DAYS=[
   ["13:45","บัส 788 ไป Jiufen","หรือ 965","ez",30],
   ["15:15","Jiufen Old Street","ร้านส่วนใหญ่รับแต่เงินสด","cash",400],
   ["18:00","บัส 965 กลับ Taipei","เที่ยวสุดท้าย 21:00 ไปต่อคิวก่อน 30 นาที","ez",100]]},
- {d:"อ. 8",date:"2026-12-08",name:"Wulai",items:[
+ {d:"อ. 8",date:"2026-12-08",name:"Wulai",wd:"อังคาร",area:"Wulai",color:"#a8721f",blurb:"หมู่บ้านชาวอตายัลกลางหุบเขา นั่งรถรางเล็ก ชมน้ำตก แล้วนั่งกระเช้าข้ามหุบ",items:[
   ["07:00","อาหารเช้า","","cash",80],
   ["08:00","MRT ไป Xindian ต่อบัส 849","30–40 นาทีขึ้นกับรถติด","ez",60],
   ["09:30","Wulai Old Street","ไส้กรอกพื้นเมือง ข้าวเหนียวไม้ไผ่","cash",150],
@@ -65,11 +66,23 @@ const DAYS=[
   ["14:30","อาหารและเดินเล่น","","cash",200],
   ["16:30","บัส 849 กลับ Taipei Main","ออกจาก Wulai ไม่เกิน 19:00–19:30","ez",60],
   ["18:30","อาหารเย็น","","cash",200]]},
- {d:"พ. 9",date:"2026-12-09",name:"วันกลับ",items:[
+ {d:"พ. 9",date:"2026-12-09",name:"วันกลับ",wd:"พุธ",area:"Fly home",color:"#8246af",blurb:"เดินสวน 228 ตอนเช้า ใช้เงินใน EasyCard ให้หมด แล้วนั่ง Airport MRT ไปสนามบิน",items:[
   ["07:00","อาหารเช้า","","mix",100],
   ["08:00","228 Peace Memorial Park","","free",0],
   ["10:00","เช็กเอาต์","",null,0],
   ["10:45","ใช้เงิน EasyCard ที่ 7-Eleven","ของฝาก ขนม ให้เหลือไว้ 160","ez",200],
   ["11:30","Airport MRT Express","","ez",160],
   ["12:30","เช็กอิน รอขึ้นเครื่อง","ร้านในสนามบินรับบัตร","card",0]]}
+];
+
+const TRIP={start:"2026-12-05T05:00:00+08:00",end:"2026-12-09T14:00:00+08:00",arrive:"ถึงเถาหยวน ส. 5 ธ.ค. 05:00",depart:"บินกลับ พ. 9 ธ.ค. 14:00"};
+
+/* [icon, title, text] — icon is a key of ICON in app.js */
+const TIPS=[
+ ["cash","เงินสดคือพระเอก","ตลาด ร้านริมทาง Jiufen, Wulai, Zhengbin และค่าเข้าสถานที่ ส่วนใหญ่รับแต่เงินสด"],
+ ["transit","EasyCard ใบเดียวจบ","ซื้อที่สนามบิน ใช้กับ MRT, TRA, รถบัส, 7-Eleven, FamilyMart และแท็กซี่บางคัน"],
+ ["atm","กด ATM คืนวันที่ 6","ใช้บัตรเดบิต Visa ที่ 7-Eleven ก่อนออกนอกเมือง ถ้าตู้ถามให้คิดเป็นบาท ให้ปฏิเสธแล้วเลือก TWD"],
+ ["card","K PLUS สแกน UnionPay","ใช้ได้เฉพาะร้านที่มีป้าย 銀聯 ซึ่งมีน้อย เก็บไว้เป็นตัวสำรอง ส่วน LINE Pay จากไทยน่าจะใช้ไม่ได้"],
+ ["flight","เหลือ 160 ไว้วันกลับ","ก่อนเข้า Airport MRT วันกลับ EasyCard ต้องเหลืออย่างน้อย 160 TWD"],
+ ["ban","ห้ามพกหมูเข้าไต้หวัน","หมูหยอง แหนม ไส้กรอก หรือผลิตภัณฑ์จากหมูทุกชนิด โดนปรับหนักมาก"]
 ];

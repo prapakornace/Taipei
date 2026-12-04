@@ -10,15 +10,20 @@
 ## โครงสร้าง
 
 ```
-index.html        markup อย่างเดียว
+index.html        markup (hero + skyline SVG, day nav, main, tips, footer)
 css/
   base.css        theme tokens (light/dark), reset, utility
-  schedule.css    header แถบเลือกวัน + ตารางรายวัน
-  wallet.css      sidebar กระเป๋าเงิน ฟอร์ม ตั้งค่า
+  layout.css      hero, แถบเลือกวัน (sticky), grid หลัก, tips, footer, ปุ่มลอย
+  itinerary.css   หัววัน, การ์ดงบรายวัน, timeline
+  wallet.css      กระเป๋าเงิน ฟอร์ม ตั้งค่า
 js/
-  data.js         ข้อมูลทริป (PAY, DAYS) — แก้แพลนที่ไฟล์นี้
-  app.js          state, render, บันทึกรายจ่าย (localStorage)
+  data.js         ข้อมูลทริป (PAY, DAYS, TRIP, TIPS) — แก้แพลนที่ไฟล์นี้
+  app.js          state, render, ไอคอน, บันทึกรายจ่าย (localStorage)
 ```
+
+ไอคอนและลิงก์แผนที่ของแต่ละรายการเดาจากชื่อรายการ (`kind()` ใน `app.js`)
+เช่น มีคำว่า MRT/บัส → การเดินทาง, อาหาร → ร้านอาหาร
+ถ้าวันนี้อยู่ในช่วงทริป หน้าเว็บจะเปิดวันนั้นให้เองและไฮไลต์รายการ NOW
 
 `data.js` ต้องโหลดก่อน `app.js` ใช้ `<script>` ธรรมดา (ไม่ใช่ module) เพื่อให้เปิดจาก `file://` ได้
 

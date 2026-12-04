@@ -1,12 +1,37 @@
 /* Theme tokens, reset, shared utilities */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1115);--ink:light-dark(#14161a,#eceef2);--mute:light-dark(#5c6270,#9aa1ad);--line:light-dark(#e3e5ea,#262a32);--soft:light-dark(#f4f5f7,#181b21);--red:#e3002c;--blue:#0070bd;--green:#008659;--brown:#c48c31;--cash:light-dark(#0b7a4b,#3ccf8e);--ez:light-dark(#0062a8,#5aaeff);--card:light-dark(#8a3ab9,#c792ea)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{
+ color-scheme:light;
+ --bg:#f7f4ee;--surface:#ffffff;--ink:#1a1d26;--mute:#646a78;--line:#e6e0d5;--soft:#efeae1;
+ --accent:#d7263d;--gold:#e9a23b;--night:#0d1626;
+ --cash:#0b7a4b;--ez:#0062a8;--card:#8a3ab9;
+ --shadow:0 1px 2px rgb(20 20 40/.05),0 10px 28px -16px rgb(20 20 40/.22);
+ --r:18px;
+ --navh:72px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+ color-scheme:dark;
+ --bg:#0b0f17;--surface:#141a26;--ink:#eceef3;--mute:#9aa2b2;--line:#252d3c;--soft:#1b2231;
+ --accent:#ff5266;--cash:#3ccf8e;--ez:#5aaeff;--card:#c792ea;
+ --shadow:0 1px 2px rgb(0 0 0/.3),0 10px 28px -16px rgb(0 0 0/.7);
+}}
+:root[data-theme=dark]{
+ color-scheme:dark;
+ --bg:#0b0f17;--surface:#141a26;--ink:#eceef3;--mute:#9aa2b2;--line:#252d3c;--soft:#1b2231;
+ --accent:#ff5266;--cash:#3ccf8e;--ez:#5aaeff;--card:#c792ea;
+ --shadow:0 1px 2px rgb(0 0 0/.3),0 10px 28px -16px rgb(0 0 0/.7);
+}
+
 *{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--navh) + 12px)}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Thai",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:700;letter-spacing:-.01em}
 .num{font-family:Archivo,"IBM Plex Sans Thai",sans-serif;font-stretch:112%;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
-.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw,env(safe-area-inset-left,0px))}
+.han{font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;font-weight:900}
+.eyebrow{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:12px;line-height:1;letter-spacing:.24em;margin:0 0 14px;color:var(--accent)}
+.wrap{max-width:1200px;margin:0 auto;padding-inline:max(16px,4vw,env(safe-area-inset-left,0px))}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--ez);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}

@@ -2,39 +2,73 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ไทเป 5–9 ธ.ค.</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1626">
+<meta name="description" content="แผนเที่ยวไทเป 5 วัน 5–9 ธ.ค. 2026 พร้อมงบรายวันและกระเป๋าเงิน">
+<title>ไทเป 5–9 ธ.ค. 2026</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d1626'/%3E%3Cpath d='M16 4v4M13 8h6l-1 3h-4zM12 11h8l-1 3h-6zM12 14h8l-1 3h-6zM12 17h8l-1 3h-6zM12 20h8l-1 3h-6zM11 23h10v5H11z' fill='%23e9a23b' stroke='%23e9a23b' stroke-width='.6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;700&family=Archivo:wdth,wght@112,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&text=%E5%8F%B0%E5%8C%97%E9%8A%80%E8%81%AF&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/base.css">
-<link rel="stylesheet" href="css/schedule.css">
+<link rel="stylesheet" href="css/layout.css">
+<link rel="stylesheet" href="css/itinerary.css">
 <link rel="stylesheet" href="css/wallet.css">
 </head>
 <body>
 
-<header class="top">
- <div class="wrap">
-  <h1>ไทเป 5–9 ธ.ค. 2026</h1>
-  <p>ถึงเถาหยวน ส. 5 ธ.ค. 05:00 · บินกลับ พ. 9 ธ.ค. 14:00</p>
-  <nav class="route" id="route" aria-label="เลือกวัน"></nav>
+<header class="hero">
+ <div class="wrap hero-in">
+  <p class="eyebrow">TAIWAN · 5 DAYS · DEC 2026</p>
+  <h1><span class="han" lang="zh-Hant">台北</span><span class="th">ไทเป</span></h1>
+  <p class="lede">5–9 ธันวาคม 2026 · ตรอกเก่า ตึก 101 ทะเลเหนือ เมืองโคมแดงจิ่วเฟิ่น และหุบเขาอูไหล</p>
+  <div class="stats" id="stats"></div>
  </div>
+ <svg class="skyline" viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <path class="hill2" d="M0 240V150Q120 96 260 132T520 118T800 98T1040 124T1200 104V240Z"/>
+  <path class="hill1" d="M0 240V182Q160 150 330 176T660 168T980 160T1200 170V240Z"/>
+  <path class="city" d="M40 240V200h26v-14h22v54zM110 240V188h30v52zM150 240V196h18v-20h24v64zM230 240V204h40v36zM300 240V180h22v60zM340 240V196h34v44zM420 240V186h28v-8h20v62zM500 240V200h36v40zM560 240V176h24v64zM610 240V194h30v46zM680 240V184h26v56zM730 240V198h40v42zM800 240V178h22v62zM940 240V192h32v48zM990 240V182h24v58zM1040 240V198h36v42zM1100 240V186h26v54zM1150 240V200h50v40z"/>
+  <g class="t101">
+   <path d="M880 6V44"/>
+   <polygon points="868,62 892,62 888,44 872,44"/>
+   <polygon points="858,62 902,62 898,78 862,78"/>
+   <polygon points="858,78 902,78 898,94 862,94"/>
+   <polygon points="858,94 902,94 898,110 862,110"/>
+   <polygon points="858,110 902,110 898,126 862,126"/>
+   <polygon points="858,126 902,126 898,142 862,142"/>
+   <polygon points="858,142 902,142 898,158 862,158"/>
+   <polygon points="858,158 902,158 898,174 862,174"/>
+   <polygon points="858,174 902,174 898,190 862,190"/>
+   <polygon points="852,190 908,190 908,240 852,240"/>
+  </g>
+  <g class="lanterns">
+   <g class="lantern" style="--d:0s"><rect x="180" y="40" width="16" height="22" rx="7"/><path d="M188 30v10"/></g>
+   <g class="lantern" style="--d:-2s"><rect x="420" y="70" width="12" height="17" rx="5"/><path d="M426 62v8"/></g>
+   <g class="lantern" style="--d:-4s"><rect x="1020" y="44" width="14" height="20" rx="6"/><path d="M1027 34v10"/></g>
+   <g class="lantern" style="--d:-1s"><rect x="660" y="30" width="10" height="14" rx="4"/><path d="M665 22v8"/></g>
+  </g>
+ </svg>
 </header>
 
+<nav class="daynav" aria-label="เลือกวัน">
+ <div class="wrap" id="route"></div>
+</nav>
+
 <main class="wrap main">
- <section aria-labelledby="dayTitle">
-  <h2 id="dayTitle"></h2>
-  <p class="sub" id="daySub"></p>
+ <section class="day" id="day" aria-live="polite">
+  <header class="dh" id="dh"></header>
   <div class="opt" id="opt" hidden></div>
-  <ol class="sched" id="sched"></ol>
-  <div class="est" id="est"></div>
+  <div class="budget" id="est"></div>
+  <ol class="tl" id="sched"></ol>
  </section>
 
- <aside class="side">
+ <aside class="side" id="wallet">
   <div class="wallet" aria-label="กระเป๋าเงิน">
+   <div class="w-title"><h2>กระเป๋าเงิน</h2><small id="spentAll"></small></div>
    <div class="hd">
-    <div class="bal"><small>เงินสดเหลือ</small><div class="num cashv" id="cashLeft">0</div><div class="meter"><i id="cashBar"></i></div></div>
-    <div class="bal"><small>EasyCard เหลือ</small><div class="num ezv" id="ezLeft">0</div><small id="spentAll"></small></div>
+    <div class="bal cash"><small>เงินสดเหลือ</small><div class="num" id="cashLeft">0</div><div class="meter"><i id="cashBar"></i></div><button class="link" type="button" id="editStart"><span id="startLbl"></span> · แก้ยอด</button></div>
+    <div class="bal ez"><small>EasyCard เหลือ</small><div class="num" id="ezLeft">0</div><small class="unit">TWD</small></div>
    </div>
    <p class="warn" id="warn" hidden></p>
    <form id="f" autocomplete="off">
@@ -55,31 +89,41 @@
    <p class="empty" id="empty">ยังไม่มีรายการ บันทึกทุกครั้งที่จ่าย ยอดคงเหลือด้านบนจะคำนวณให้เอง</p>
   </div>
 
-  <details>
-   <summary>ตั้งค่าเงินตั้งต้น</summary>
+  <details class="panel" id="setPanel">
+   <summary>ตั้งยอดเงินตั้งต้น</summary>
+   <div class="set">
+    <label>เงินสดตั้งต้น (TWD)<input id="cashStart" type="number" inputmode="decimal" min="0" step="1"></label>
+    <label>EasyCard ตั้งต้น (TWD)<input id="ezStart" type="number" inputmode="decimal" min="0" step="1"></label>
+   </div>
+   <p class="foot">ใส่ยอดที่มีอยู่จริงได้เลย แล้วบันทึกรายจ่ายด้านบน ระบบจะหักจากยอดนี้ให้</p>
+   <p class="sub">หรือคำนวณจากเงินบาทที่แลก</p>
    <div class="set">
     <label>แลกไป (บาท)<input id="thb" type="number" inputmode="decimal" min="0" step="100"></label>
     <label>เรต (บาท / 1 TWD)<input id="rate" type="number" inputmode="decimal" min="0.5" step="0.01"></label>
    </div>
+   <p class="foot"><span id="conv"></span> <button class="ghost" type="button" id="useConv">ใช้ยอดนี้เป็นเงินสดตั้งต้น</button></p>
    <p class="foot" id="startInfo"></p>
-   <p class="foot" style="margin:8px 0 12px"><button class="ghost" type="button" id="clear">ล้างรายการทั้งหมด</button></p>
+   <p class="foot"><button class="ghost" type="button" id="clear">ล้างรายการทั้งหมด</button></p>
   </details>
-
-  <details open>
-   <summary>จ่ายยังไงให้รอด</summary>
-   <ul>
-    <li><b>เงินสด</b> ใช้ที่ตลาด ร้านริมทาง Jiufen, Wulai, Zhengbin และค่าเข้าสถานที่</li>
-    <li><b>EasyCard</b> ซื้อที่สนามบิน ใช้กับ MRT, TRA, รถบัส, 7-Eleven, FamilyMart และแท็กซี่บางคัน</li>
-    <li><b>กด ATM</b> ด้วยบัตรเดบิต Visa ที่ 7-Eleven คืนวันที่ 6 ก่อนออกนอกเมือง ถ้าตู้ถามให้คิดเป็นบาท ให้ปฏิเสธแล้วเลือก TWD</li>
-    <li><b>K PLUS สแกน UnionPay</b> ใช้ได้เฉพาะร้านที่มีป้าย 銀聯 ซึ่งมีน้อย ใช้เป็นตัวสำรอง</li>
-    <li>LINE Pay จากไทยน่าจะสแกนร้านไต้หวันไม่ได้</li>
-    <li>ก่อนออกสถานี Airport MRT วันกลับ EasyCard ต้องเหลืออย่างน้อย 160</li>
-    <li>ห้ามนำหมูหยอง แหนม ไส้กรอก หรือผลิตภัณฑ์จากหมูเข้าไต้หวัน</li>
-   </ul>
-  </details>
-  <p class="foot">ราคาเป็นตัวเลขประมาณ ยอดที่บันทึกเก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น</p>
  </aside>
 </main>
+
+<section class="tips" aria-labelledby="tipsTitle">
+ <div class="wrap">
+  <p class="eyebrow">BEFORE YOU GO</p>
+  <h2 id="tipsTitle">จ่ายยังไงให้รอด</h2>
+  <div class="tip-grid" id="tips"></div>
+ </div>
+</section>
+
+<footer class="site-foot">
+ <div class="wrap">
+  <span class="han" lang="zh-Hant">台北</span>
+  <p>ราคาทั้งหมดเป็นตัวเลขประมาณต่อคน ยอดที่บันทึกเก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น</p>
+ </div>
+</footer>
+
+<a class="fab" href="#wallet">+ บันทึกรายจ่าย</a>
 
 <script src="js/data.js"></script>
 <script src="js/app.js"></script>
