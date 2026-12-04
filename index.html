@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ไทเป 5–9 ธ.ค.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;700&family=Archivo:wdth,wght@112,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/schedule.css">
+<link rel="stylesheet" href="css/wallet.css">
+</head>
+<body>
+
+<header class="top">
+ <div class="wrap">
+  <h1>ไทเป 5–9 ธ.ค. 2026</h1>
+  <p>ถึงเถาหยวน ส. 5 ธ.ค. 05:00 · บินกลับ พ. 9 ธ.ค. 14:00</p>
+  <nav class="route" id="route" aria-label="เลือกวัน"></nav>
+ </div>
+</header>
+
+<main class="wrap main">
+ <section aria-labelledby="dayTitle">
+  <h2 id="dayTitle"></h2>
+  <p class="sub" id="daySub"></p>
+  <div class="opt" id="opt" hidden></div>
+  <ol class="sched" id="sched"></ol>
+  <div class="est" id="est"></div>
+ </section>
+
+ <aside class="side">
+  <div class="wallet" aria-label="กระเป๋าเงิน">
+   <div class="hd">
+    <div class="bal"><small>เงินสดเหลือ</small><div class="num cashv" id="cashLeft">0</div><div class="meter"><i id="cashBar"></i></div></div>
+    <div class="bal"><small>EasyCard เหลือ</small><div class="num ezv" id="ezLeft">0</div><small id="spentAll"></small></div>
+   </div>
+   <p class="warn" id="warn" hidden></p>
+   <form id="f" autocomplete="off">
+    <div class="row">
+     <label>จำนวน (TWD)<input id="amt" type="number" inputmode="decimal" min="0" step="1" placeholder="0" required></label>
+     <label>ประเภท<select id="kind">
+      <option value="cash">จ่ายเงินสด</option>
+      <option value="ez">จ่าย EasyCard</option>
+      <option value="card">จ่ายบัตร / K PLUS</option>
+      <option value="topup">เติม EasyCard (ใช้เงินสด)</option>
+      <option value="atm">กดเงินจาก ATM</option>
+     </select></label>
+    </div>
+    <label>รายการ<input id="note" type="text" maxlength="60" placeholder="เช่น ไส้กรอก Wulai"></label>
+    <button class="btn" type="submit">บันทึก</button>
+   </form>
+   <ul class="log" id="log"></ul>
+   <p class="empty" id="empty">ยังไม่มีรายการ บันทึกทุกครั้งที่จ่าย ยอดคงเหลือด้านบนจะคำนวณให้เอง</p>
+  </div>
+
+  <details>
+   <summary>ตั้งค่าเงินตั้งต้น</summary>
+   <div class="set">
+    <label>แลกไป (บาท)<input id="thb" type="number" inputmode="decimal" min="0" step="100"></label>
+    <label>เรต (บาท / 1 TWD)<input id="rate" type="number" inputmode="decimal" min="0.5" step="0.01"></label>
+   </div>
+   <p class="foot" id="startInfo"></p>
+   <p class="foot" style="margin:8px 0 12px"><button class="ghost" type="button" id="clear">ล้างรายการทั้งหมด</button></p>
+  </details>
+
+  <details open>
+   <summary>จ่ายยังไงให้รอด</summary>
+   <ul>
+    <li><b>เงินสด</b> ใช้ที่ตลาด ร้านริมทาง Jiufen, Wulai, Zhengbin และค่าเข้าสถานที่</li>
+    <li><b>EasyCard</b> ซื้อที่สนามบิน ใช้กับ MRT, TRA, รถบัส, 7-Eleven, FamilyMart และแท็กซี่บางคัน</li>
+    <li><b>กด ATM</b> ด้วยบัตรเดบิต Visa ที่ 7-Eleven คืนวันที่ 6 ก่อนออกนอกเมือง ถ้าตู้ถามให้คิดเป็นบาท ให้ปฏิเสธแล้วเลือก TWD</li>
+    <li><b>K PLUS สแกน UnionPay</b> ใช้ได้เฉพาะร้านที่มีป้าย 銀聯 ซึ่งมีน้อย ใช้เป็นตัวสำรอง</li>
+    <li>LINE Pay จากไทยน่าจะสแกนร้านไต้หวันไม่ได้</li>
+    <li>ก่อนออกสถานี Airport MRT วันกลับ EasyCard ต้องเหลืออย่างน้อย 160</li>
+    <li>ห้ามนำหมูหยอง แหนม ไส้กรอก หรือผลิตภัณฑ์จากหมูเข้าไต้หวัน</li>
+   </ul>
+  </details>
+  <p class="foot">ราคาเป็นตัวเลขประมาณ ยอดที่บันทึกเก็บไว้ในเบราว์เซอร์เครื่องนี้เท่านั้น</p>
+ </aside>
+</main>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

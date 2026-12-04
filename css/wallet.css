@@ -1,0 +1,29 @@
+/* Sidebar: wallet, settings, tips */
+.side{display:grid;gap:18px}
+.wallet{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.wallet .hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-bottom:1px solid var(--line)}
+.bal{padding:14px 16px}
+.bal+.bal{border-left:1px solid var(--line)}
+.bal small{display:block;color:var(--mute);font-size:13px}
+.bal .num{font-size:clamp(26px,6vw,34px);line-height:1.1}
+.bal .cashv{color:var(--cash)}.bal .ezv{color:var(--ez)}
+.meter{height:8px;background:var(--soft);border-radius:4px;margin-top:8px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--cash);transition:width .3s}
+.warn{margin:0;padding:10px 16px;font-size:14px;background:color-mix(in srgb,var(--red) 12%,transparent);border-bottom:1px solid var(--line)}
+form{display:grid;gap:10px;padding:14px 16px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+label{display:grid;gap:4px;font-size:13px;color:var(--mute)}
+input,select{font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);min-height:44px;width:100%}
+.btn{background:var(--red);color:#fff;border:0;border-radius:8px;padding:12px;font-weight:700;min-height:44px}
+.ghost{background:none;border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:44px;font-size:14px}
+.log{list-style:none;margin:0;padding:0 16px 8px}
+.log li{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.log small{display:block;color:var(--mute);font-size:13px}
+.log button{background:none;border:0;min-height:44px;color:var(--mute);font-size:20px}
+.empty{color:var(--mute);font-size:14px;padding:4px 16px 14px;margin:0}
+details{border:1px solid var(--line);border-radius:14px;padding:4px 16px}
+summary{min-height:44px;display:flex;align-items:center;font-weight:500;cursor:pointer}
+details ul{margin:0 0 12px;padding-left:20px;font-size:15px}
+details li{margin-bottom:6px}
+.set{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:0 0 14px}
+.foot{color:var(--mute);font-size:13px;margin:0}
