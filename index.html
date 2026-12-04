@@ -65,22 +65,21 @@
 
  <aside class="side" id="wallet">
   <div class="wallet" aria-label="กระเป๋าเงิน">
-   <div class="w-title"><h2>กระเป๋าเงิน</h2><small id="spentAll"></small></div>
-   <div class="hd">
-    <div class="bal cash"><small>เงินสดเหลือ</small><div class="num" id="cashLeft">0</div><div class="meter"><i id="cashBar"></i></div><button class="link" type="button" id="editStart"><span id="startLbl"></span> · แก้ยอด</button></div>
-    <div class="bal ez"><small>EasyCard เหลือ</small><div class="num" id="ezLeft">0</div><small class="unit">TWD</small></div>
-   </div>
+   <div class="w-title"><h2 class="w-pick"><select id="wSel" aria-label="เลือกกระเป๋าเงิน"></select></h2><small id="spentAll"></small></div>
+   <div class="hd" id="bals"></div>
    <p class="warn" id="warn" hidden></p>
    <form id="f" autocomplete="off">
     <div class="row">
      <label>จำนวน (TWD)<input id="amt" type="number" inputmode="decimal" min="0" step="1" placeholder="0" required></label>
      <label>ประเภท<select id="kind">
-      <option value="cash">จ่ายเงินสด</option>
-      <option value="ez">จ่าย EasyCard</option>
-      <option value="card">จ่ายบัตร / K PLUS</option>
-      <option value="topup">เติม EasyCard (ใช้เงินสด)</option>
-      <option value="atm">กดเงินจาก ATM</option>
+      <option value="pay">จ่าย</option>
+      <option value="move">เติมเงิน / โอนระหว่างบัตร</option>
+      <option value="add">กด ATM / รับเงินเข้า</option>
      </select></label>
+    </div>
+    <div class="row">
+     <label id="fromL"><span id="fromTxt">จ่ายด้วย</span><select id="from"></select></label>
+     <label id="toL" hidden>เข้า<select id="to"></select></label>
     </div>
     <label>รายการ<input id="note" type="text" maxlength="60" placeholder="เช่น ไส้กรอก Wulai"></label>
     <button class="btn" type="submit">บันทึก</button>
@@ -90,12 +89,14 @@
   </div>
 
   <details class="panel" id="setPanel">
-   <summary>ตั้งยอดเงินตั้งต้น</summary>
-   <div class="set">
-    <label>เงินสดตั้งต้น (TWD)<input id="cashStart" type="number" inputmode="decimal" min="0" step="1"></label>
-    <label>EasyCard ตั้งต้น (TWD)<input id="ezStart" type="number" inputmode="decimal" min="0" step="1"></label>
+   <summary>ตั้งค่ากระเป๋านี้</summary>
+   <div class="set one">
+    <label>ชื่อกระเป๋า<input id="wName" type="text" maxlength="30" placeholder="เช่น กระเป๋าของแม่"></label>
    </div>
-   <p class="foot">ใส่ยอดที่มีอยู่จริงได้เลย แล้วบันทึกรายจ่ายด้านบน ระบบจะหักจากยอดนี้ให้</p>
+   <p class="sub">บัตร / ช่องเงิน</p>
+   <ul class="accts" id="accts"></ul>
+   <p class="foot"><button class="ghost" type="button" id="addAcct">+ เพิ่มบัตร</button></p>
+   <p class="foot">ใส่ยอดที่มีอยู่จริงได้เลย แล้วบันทึกรายจ่ายด้านบน ระบบจะหักจากยอดนี้ให้ บัตรเครดิตไม่มียอดคงเหลือ จะนับแค่ยอดที่ใช้ไป</p>
    <p class="sub">หรือคำนวณจากเงินบาทที่แลก</p>
    <div class="set">
     <label>แลกไป (บาท)<input id="thb" type="number" inputmode="decimal" min="0" step="100"></label>
@@ -103,7 +104,7 @@
    </div>
    <p class="foot"><span id="conv"></span> <button class="ghost" type="button" id="useConv">ใช้ยอดนี้เป็นเงินสดตั้งต้น</button></p>
    <p class="foot" id="startInfo"></p>
-   <p class="foot"><button class="ghost" type="button" id="clear">ล้างรายการทั้งหมด</button></p>
+   <p class="foot"><button class="ghost" type="button" id="clear">ล้างรายการทั้งหมด</button> <button class="ghost" type="button" id="delWallet">ลบกระเป๋านี้</button></p>
   </details>
  </aside>
 </main>
@@ -113,6 +114,15 @@
   <p class="eyebrow">BEFORE YOU GO</p>
   <h2 id="tipsTitle">จ่ายยังไงให้รอด</h2>
   <div class="tip-grid" id="tips"></div>
+
+  <p class="eyebrow tips-next">ON THE PLANE</p>
+  <h2 id="flightTitle">ข้อห้ามบนเครื่องบิน</h2>
+  <div class="tip-grid" id="flightRules" aria-labelledby="flightTitle"></div>
+
+  <p class="eyebrow tips-next">AT IMMIGRATION</p>
+  <h2 id="immTitle">ตอบคำถาม ตม. ยังไง</h2>
+  <div class="imm-note" id="immNote"></div>
+  <div class="tip-grid" id="imm" aria-labelledby="immTitle"></div>
  </div>
 </section>
 

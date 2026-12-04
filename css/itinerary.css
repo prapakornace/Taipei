@@ -35,6 +35,18 @@
 .ev time{font-size:14px;padding-top:15px;text-align:right;color:var(--mute)}
 .dot{width:24px;height:24px;margin-top:14px;border-radius:50%;background:var(--bg);border:2px solid var(--c);position:relative;z-index:1;display:grid;place-items:center}
 .dot::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+/* The dot is the "done" checkbox; ::before widens the tap target to 44px */
+button.dot{padding:0;cursor:pointer;transition:background .15s,transform .1s}
+button.dot::before{content:"";position:absolute;inset:-10px}
+button.dot:hover{background:color-mix(in srgb,var(--c) 15%,var(--bg))}
+button.dot:active{transform:scale(.9)}
+
+/* Done */
+.ev.done .dot,.ev.transit.done .dot{width:24px;height:24px;margin:14px 0 0;border:2px solid var(--c);background:var(--c)}
+.ev.done .dot::after,.ev.transit.done .dot::after{display:block;width:10px;height:5px;border-radius:0;background:none;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:translateY(-2px) rotate(-45deg)}
+.ev.done .card{opacity:.55;box-shadow:none}
+.ev.done .card h3{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--ink) 45%,transparent)}
+.ev.done time{text-decoration:line-through}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}
 @media(hover:hover){.card:hover{transform:translateY(-2px)}}
 .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 13%,transparent);color:var(--c)}

@@ -61,6 +61,13 @@
 .tip h3{margin:0 0 4px;font-size:17px}
 .tip p{margin:0;color:var(--mute);font-size:15px}
 .tip.t-cash{--c:var(--cash)}.tip.t-card{--c:var(--card)}.tip.t-ban,.tip.t-atm{--c:var(--accent)}
+.tip.t-battery,.tip.t-sharp{--c:var(--card)}
+.tips-next{margin-top:48px}
+.tip.qa .q{color:var(--mute);font-size:14px;margin-bottom:6px}
+.tip.qa .a{color:var(--ink);font-weight:600;font-size:16px;margin-bottom:8px;padding-left:10px;border-left:3px solid var(--accent)}
+.imm-note{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;margin-bottom:14px}
+.imm-note .ico{flex:none;--c:var(--ez)}
+.imm-note p{margin:0;font-size:15px}
 
 /* ---------- Footer ---------- */
 .site-foot{background:var(--night);color:rgb(243 239 230/.7);padding-block:32px calc(96px + env(safe-area-inset-bottom,0px))}
